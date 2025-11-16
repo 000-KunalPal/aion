@@ -19,15 +19,9 @@ function DashboardComponent() {
 	const { data: user } = useSuspenseQuery(
 		convexQuery(api.user.getCurrentUser, {})
 	);
-	const { data: workflows } = useSuspenseQuery(
-		convexQuery(api.private.workflows.get, {})
-	);
 	return (
 		<div>
 			{JSON.stringify(user.name)}
-			{workflows.map((workflow) => (
-				<div key={workflow._id}>{workflow.name}</div>
-			))}
 			<Button>Create workflow</Button>
 		</div>
 	);

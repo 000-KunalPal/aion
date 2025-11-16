@@ -1,5 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Image } from "@unpic/react";
+import { useCustomer } from "autumn-js/react";
 import {
 	CreditCardIcon,
 	FolderOpenIcon,
@@ -9,6 +10,8 @@ import {
 	StarIcon,
 } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
+import CheckoutDialog from "./autumn/checkout-dialog";
+import { Button } from "./ui/button";
 import {
 	Sidebar,
 	SidebarContent,
@@ -46,13 +49,14 @@ const menuItems = [
 
 export function AppSidebar() {
 	const navigate = useNavigate();
+	const { checkout, customer } = useCustomer();
 	return (
 		<Sidebar collapsible="icon">
 			<SidebarHeader>
 				<SidebarMenuItem>
 					<SidebarMenuButton asChild className="h-10 gap-x-4 px-4">
 						<Link to="/">
-							<Image alt="Aion" height={30} src="/src/logo.svg" width={30} />
+							<Image alt="Aion" height={30} src="/logo.svg" width={30} />
 							<span className="font-semibold text-lg">Aion</span>
 						</Link>
 					</SidebarMenuButton>
@@ -87,19 +91,33 @@ export function AppSidebar() {
 			<SidebarFooter>
 				<SidebarMenu>
 					<SidebarMenuItem>
+						<Button className="flex h-10 w-full items-center justify-start gap-x-4">
+							Current Plan : {customer?.products.map((product) => product.name)}
+						</Button>
+					</SidebarMenuItem>
+					<SidebarMenuItem>
 						<SidebarMenuButton
 							className="h-10 gap-x-4 px-4"
-							// onClick={() => {}}
-							tooltip="Upgrade to Pro"
+							onClick={async () => {
+								await checkout({
+									productId: "pro",
+									dialog: CheckoutDialog,
+								});
+							}}
+							tooltip="Billing portal"
 						>
 							<StarIcon className="h-4 w-4" />
-							<span>Upgrade to Pro</span>
+							<span>Billing Portal</span>
 						</SidebarMenuButton>
 					</SidebarMenuItem>
 					<SidebarMenuItem>
 						<SidebarMenuButton
 							className="h-10 gap-x-4 px-4"
-							// onClick={() => {}}
+							onClick={() => {
+								navigate({
+									to: "/billing",
+								});
+							}}
 							tooltip="Billing portal"
 						>
 							<CreditCardIcon className="h-4 w-4" />

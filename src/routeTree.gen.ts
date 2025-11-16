@@ -20,6 +20,7 @@ import { Route as appDashboardeditorWorkflowsWorkflowIdRouteImport } from './rou
 import { Route as appDashboardautomationAutomationWorkflowsRouteImport } from './routes/(app)/_dashboard/(automation)/_automation/workflows'
 import { Route as appDashboardautomationAutomationExecutionsRouteImport } from './routes/(app)/_dashboard/(automation)/_automation/executions'
 import { Route as appDashboardautomationAutomationCredentialsRouteImport } from './routes/(app)/_dashboard/(automation)/_automation/credentials'
+import { Route as appDashboardautomationAutomationBillingRouteImport } from './routes/(app)/_dashboard/(automation)/_automation/billing'
 import { Route as appDashboardautomationAutomationSentryTestingRouteImport } from './routes/(app)/_dashboard/(automation)/_automation/sentry.testing'
 import { Route as appDashboardautomationAutomationExecutionsExecutionIdRouteImport } from './routes/(app)/_dashboard/(automation)/_automation/executions.$executionId'
 import { Route as appDashboardautomationAutomationCredentialsCredentialIdRouteImport } from './routes/(app)/_dashboard/(automation)/_automation/credentials.$credentialId'
@@ -81,6 +82,12 @@ const appDashboardautomationAutomationCredentialsRoute =
     path: '/credentials',
     getParentRoute: () => appDashboardautomationAutomationRoute,
   } as any)
+const appDashboardautomationAutomationBillingRoute =
+  appDashboardautomationAutomationBillingRouteImport.update({
+    id: '/billing',
+    path: '/billing',
+    getParentRoute: () => appDashboardautomationAutomationRoute,
+  } as any)
 const appDashboardautomationAutomationSentryTestingRoute =
   appDashboardautomationAutomationSentryTestingRouteImport.update({
     id: '/sentry/testing',
@@ -104,6 +111,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof authAuthAuthRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/': typeof appMarketingMarketingIndexRoute
+  '/billing': typeof appDashboardautomationAutomationBillingRoute
   '/credentials': typeof appDashboardautomationAutomationCredentialsRouteWithChildren
   '/executions': typeof appDashboardautomationAutomationExecutionsRouteWithChildren
   '/workflows': typeof appDashboardautomationAutomationWorkflowsRoute
@@ -116,6 +124,7 @@ export interface FileRoutesByTo {
   '/auth': typeof authAuthAuthRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/': typeof appMarketingMarketingIndexRoute
+  '/billing': typeof appDashboardautomationAutomationBillingRoute
   '/credentials': typeof appDashboardautomationAutomationCredentialsRouteWithChildren
   '/executions': typeof appDashboardautomationAutomationExecutionsRouteWithChildren
   '/workflows': typeof appDashboardautomationAutomationWorkflowsRoute
@@ -133,6 +142,7 @@ export interface FileRoutesById {
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/(app)/_dashboard/(automation)/_automation': typeof appDashboardautomationAutomationRouteWithChildren
   '/(app)/_marketing/_marketing/': typeof appMarketingMarketingIndexRoute
+  '/(app)/_dashboard/(automation)/_automation/billing': typeof appDashboardautomationAutomationBillingRoute
   '/(app)/_dashboard/(automation)/_automation/credentials': typeof appDashboardautomationAutomationCredentialsRouteWithChildren
   '/(app)/_dashboard/(automation)/_automation/executions': typeof appDashboardautomationAutomationExecutionsRouteWithChildren
   '/(app)/_dashboard/(automation)/_automation/workflows': typeof appDashboardautomationAutomationWorkflowsRoute
@@ -147,6 +157,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/api/auth/$'
     | '/'
+    | '/billing'
     | '/credentials'
     | '/executions'
     | '/workflows'
@@ -159,6 +170,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/api/auth/$'
     | '/'
+    | '/billing'
     | '/credentials'
     | '/executions'
     | '/workflows'
@@ -175,6 +187,7 @@ export interface FileRouteTypes {
     | '/api/auth/$'
     | '/(app)/_dashboard/(automation)/_automation'
     | '/(app)/_marketing/_marketing/'
+    | '/(app)/_dashboard/(automation)/_automation/billing'
     | '/(app)/_dashboard/(automation)/_automation/credentials'
     | '/(app)/_dashboard/(automation)/_automation/executions'
     | '/(app)/_dashboard/(automation)/_automation/workflows'
@@ -270,6 +283,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof appDashboardautomationAutomationCredentialsRouteImport
       parentRoute: typeof appDashboardautomationAutomationRoute
     }
+    '/(app)/_dashboard/(automation)/_automation/billing': {
+      id: '/(app)/_dashboard/(automation)/_automation/billing'
+      path: '/billing'
+      fullPath: '/billing'
+      preLoaderRoute: typeof appDashboardautomationAutomationBillingRouteImport
+      parentRoute: typeof appDashboardautomationAutomationRoute
+    }
     '/(app)/_dashboard/(automation)/_automation/sentry/testing': {
       id: '/(app)/_dashboard/(automation)/_automation/sentry/testing'
       path: '/sentry/testing'
@@ -325,6 +345,7 @@ const appDashboardautomationAutomationExecutionsRouteWithChildren =
   )
 
 interface appDashboardautomationAutomationRouteChildren {
+  appDashboardautomationAutomationBillingRoute: typeof appDashboardautomationAutomationBillingRoute
   appDashboardautomationAutomationCredentialsRoute: typeof appDashboardautomationAutomationCredentialsRouteWithChildren
   appDashboardautomationAutomationExecutionsRoute: typeof appDashboardautomationAutomationExecutionsRouteWithChildren
   appDashboardautomationAutomationWorkflowsRoute: typeof appDashboardautomationAutomationWorkflowsRoute
@@ -333,6 +354,8 @@ interface appDashboardautomationAutomationRouteChildren {
 
 const appDashboardautomationAutomationRouteChildren: appDashboardautomationAutomationRouteChildren =
   {
+    appDashboardautomationAutomationBillingRoute:
+      appDashboardautomationAutomationBillingRoute,
     appDashboardautomationAutomationCredentialsRoute:
       appDashboardautomationAutomationCredentialsRouteWithChildren,
     appDashboardautomationAutomationExecutionsRoute:
