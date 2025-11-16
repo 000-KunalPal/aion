@@ -2,7 +2,7 @@ import { api } from "@convex/_generated/api";
 import { convexQuery } from "@convex-dev/react-query";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
-import { Button } from "@/components/ui/button";
+import { WorkflowsContainer, WorkflowsList } from "@/components/workflows";
 
 export const Route = createFileRoute(
 	"/(app)/_dashboard/(automation)/_automation/workflows"
@@ -10,19 +10,19 @@ export const Route = createFileRoute(
 	component: DashboardComponent,
 	beforeLoad: async (opts) => {
 		await opts.context.queryClient.prefetchQuery(
-			convexQuery(api.user.getCurrentUser, {})
+			convexQuery(api.private.workflows.getMany, {})
 		);
 	},
 });
 
 function DashboardComponent() {
-	const { data: user } = useSuspenseQuery(
-		convexQuery(api.user.getCurrentUser, {})
+	const { data: workflows } = useSuspenseQuery(
+		convexQuery(api.private.workflows.getMany, {})
 	);
+
 	return (
-		<div>
-			{JSON.stringify(user.name)}
-			<Button>Create workflow</Button>
-		</div>
+		<WorkflowsContainer>
+			<WorkflowsList workflows={workflows} />
+		</WorkflowsContainer>
 	);
 }
