@@ -12,6 +12,7 @@ import type * as auth from "../auth.js";
 import type * as autumn from "../autumn.js";
 import type * as http from "../http.js";
 import type * as index from "../index.js";
+import type * as private_workflows from "../private/workflows.js";
 import type * as user from "../user.js";
 
 import type {
@@ -25,6 +26,7 @@ declare const fullApi: ApiFromModules<{
   autumn: typeof autumn;
   http: typeof http;
   index: typeof index;
+  "private/workflows": typeof private_workflows;
   user: typeof user;
 }>;
 
