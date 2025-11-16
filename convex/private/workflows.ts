@@ -9,8 +9,8 @@ export const create = mutation({
 		const user = await ctx.auth.getUserIdentity();
 		if (user === null) {
 			throw new ConvexError({
-				message: "UNAUTHORIZED",
-				code: 401,
+				code: "UNAUTHORIZED",
+				message: "User not found",
 			});
 		}
 		const organizationId = await ctx.runQuery(
@@ -22,8 +22,8 @@ export const create = mutation({
 
 		if (!organizationId) {
 			throw new ConvexError({
-				message: "User does not belong to any organization",
-				code: 400,
+				code: "NOT_FOUND",
+				message: "Organization ID not found",
 			});
 		}
 
@@ -62,8 +62,22 @@ export const remove = mutation({
 			});
 		}
 
-		const workflowId = await ctx.db.delete(args.workflowId);
-		return workflowId;
+		const workflow = await ctx.db.get(args.workflowId);
+		if (!workflow) {
+			throw new ConvexError({
+				code: "NOT_FOUND",
+				message: "Workflow not found",
+			});
+		}
+
+		if (workflow.organizationId !== organizationId) {
+			throw new ConvexError({
+				code: "FORBIDDEN",
+				message: "Cannot delete workflow in another organization",
+			});
+		}
+
+		await ctx.db.delete(args.workflowId);
 	},
 });
 
@@ -94,10 +108,24 @@ export const update = mutation({
 			});
 		}
 
-		const workflowId = await ctx.db.patch(args.workflowId, {
+		const workflow = await ctx.db.get(args.workflowId);
+		if (!workflow) {
+			throw new ConvexError({
+				code: "NOT_FOUND",
+				message: "Workflow not found",
+			});
+		}
+
+		if (workflow.organizationId !== organizationId) {
+			throw new ConvexError({
+				code: "FORBIDDEN",
+				message: "Cannot delete workflow in another organization",
+			});
+		}
+
+		await ctx.db.patch(args.workflowId, {
 			name: args.name,
 		});
-		return workflowId;
 	},
 });
 
@@ -126,6 +154,19 @@ export const getOne = query({
 		}
 
 		const workflow = await ctx.db.get(args.workflowId);
+		if (!workflow) {
+			throw new ConvexError({
+				code: "NOT_FOUND",
+				message: "Workflow not found",
+			});
+		}
+
+		if (workflow.organizationId !== organizationId) {
+			throw new ConvexError({
+				code: "FORBIDDEN",
+				message: "Cannot delete workflow in another organization",
+			});
+		}
 
 		return workflow;
 	},

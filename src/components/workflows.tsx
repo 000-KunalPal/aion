@@ -36,7 +36,7 @@ export const WorkflowsHeader = ({ disabled }: { disabled?: boolean }) => {
 				},
 			});
 		} catch (error) {
-			console.log(error);
+			console.error("Failed to create workflow:", error);
 		} finally {
 			setIsCreating(false);
 		}
