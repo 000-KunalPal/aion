@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Image } from "@unpic/react";
 import { Button } from "@/components/ui/button";
 import { authClient } from "@/lib/auth-client";
 
@@ -13,10 +14,12 @@ function Auth() {
 		});
 	};
 	return (
-		<div className="flex min-h-screen w-full items-center justify-center p-4">
+		<div className="flex min-h-screen w-full flex-col items-center justify-center gap-y-6 p-4">
+			<Image alt="Logo" height={50} src="/logo.svg" width={50} />
+			<span className="font-semibold text-xl">Welcome to Aion</span>
 			<div className="w-full max-w-md">
 				<Button
-					className="w-full gap-2"
+					className="w-full gap-2 shadow-2xl"
 					onClick={handleGoogleSignIn}
 					type="button"
 					variant="outline"

@@ -11,10 +11,27 @@ export const autumn = new Autumn(components.autumn, {
 			return null;
 		}
 
+		const activeOrganization = await ctx.runQuery(
+			components.betterAuth.organizations.getActiveOrganizationByUserId,
+			{
+				userId: user.subject,
+			}
+		);
+
+		if (!activeOrganization) {
+			return {
+				customerId: user.subject,
+				customerData: {
+					name: user.name as string,
+					email: user.email as string,
+				},
+			};
+		}
+
 		return {
-			customerId: user.subject as string,
+			customerId: activeOrganization.activeOrganizationId,
 			customerData: {
-				name: user.name as string,
+				name: activeOrganization.organization.name,
 				email: user.email as string,
 			},
 		};
